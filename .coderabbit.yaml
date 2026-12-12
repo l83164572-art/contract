@@ -1,0 +1,23 @@
+language: en-US
+reviews:
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_status: true
+  auto_review:
+    enabled: true
+    base_branches:
+      - ".*"
+  profile: assertive
+  path_instructions:
+    - path: "**/*.es"
+      instructions: |
+        This is an ErgoScript smart contract for the Rosen Bridge protocol.
+        Focus on: token conservation violations, guard bypass, permission escalation,
+        unauthorized minting/burning, state machine bugs, economic exploits.
+        Check every sigmaProp, every OUTPUTS constraint, every token amount calculation.
+        Look for drain vectors that could extract ERG or tokens from protocol boxes.
+    - path: "**/*.json"
+      instructions: |
+        This is a token/contract configuration file. Check for mismatched token IDs,
+        wrong contract hashes, or values that could enable exploitation.
